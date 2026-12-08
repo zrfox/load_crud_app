@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { fetchAllLoads } from "../services/loads";
 import TableMUI from "../components/TableMUI";
 import type { Load } from "../../../shared/types/loads";
@@ -20,7 +21,8 @@ async function fetchLoads() {
     return (
         <>
         <div>Loads Page</div>
-            <TableMUI columns={loadColumns} data={loads as unknown as Record<string, unknown>[]} />
+        <Link to="/loads/create">(Create Load)</Link>
+            <TableMUI columns={loadColumns} data={loads as unknown as Record<string, unknown>[]} getRowLink={row => `/loads/${row.id}`} />
         </>
     )
 }
