@@ -1,6 +1,7 @@
 import { Table, TableBody, TableCell, TableHead, TableRow } from "@mui/material";
 import { Link } from "react-router-dom";
 import type { TableProps } from "../types/TableProps";
+import { formatCellValue } from "../config/format";
 
 
 function TableMUI({ columns, data, getRowLink }: TableProps) {
@@ -19,7 +20,7 @@ function TableMUI({ columns, data, getRowLink }: TableProps) {
                                 <TableCell key={col.key}>
                                     {col.key === 'id' && getRowLink
                                         ? <Link to={getRowLink(row)}>{String(row[col.key])}</Link>
-                                        : String(row[col.key])}
+                                        : formatCellValue(col.key, row[col.key])}
                                 </TableCell>
                             ))}
                         </TableRow>
